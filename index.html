@@ -1,0 +1,86 @@
+import { type ClassValue, clsx } from 'clsx'
+import { twMerge } from 'tailwind-merge'
+import type { MeetingType, HouseholdPersona, EmotionalTone, RelationshipStage } from './types'
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs))
+}
+
+export function formatDate(date: Date): string {
+  return date.toLocaleDateString('en-US', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+  })
+}
+
+export function formatTime(date: Date): string {
+  return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
+}
+
+export function generateId(): string {
+  return `brief-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
+}
+
+export const MEETING_TYPE_LABELS: Record<MeetingType, string> = {
+  'prospect-discovery':  'Prospect Discovery Meeting',
+  'client-review':       'Existing Client Review',
+  'retirement-review':   'Retirement Review',
+  'estate-trust':        'Estate & Trust Conversation',
+  'business-owner':      'Business Owner / Succession',
+  'rollover-income':     'Rollover / Retirement Income',
+  'market-volatility':   'Market Volatility Reassurance',
+  'financial-planning':  'Financial Planning Conversation',
+}
+
+export const PERSONA_LABELS: Record<HouseholdPersona, string> = {
+  'pre-retiree-couple':   'Pre-Retiree Couple',
+  'recently-retired':     'Recently Retired',
+  'single-professional':  'Single Professional',
+  'business-owner':       'Business Owner',
+  'widowed-survivor':     'Widowed Survivor',
+  'divorced-rebuilding':  'Divorced / Rebuilding',
+  'inherited-wealth':     'Inherited Wealth',
+  'young-accumulator':    'Young Accumulator',
+  'executive-corporate':  'Corporate Executive',
+}
+
+export const EMOTIONAL_TONE_LABELS: Record<EmotionalTone, string> = {
+  'calm-confident':       'Calm & Confident',
+  'anxious-uncertain':    'Anxious / Uncertain',
+  'skeptical-guarded':    'Skeptical / Guarded',
+  'grieving-transitioning':'Grieving / In Transition',
+  'excited-optimistic':   'Excited / Optimistic',
+  'frustrated-impatient': 'Frustrated / Impatient',
+  'overwhelmed':          'Overwhelmed',
+}
+
+export const RELATIONSHIP_STAGE_LABELS: Record<RelationshipStage, string> = {
+  'first-meeting':    'First Meeting',
+  'early-relationship':'Early Relationship (< 1 year)',
+  'established':      'Established (1–5 years)',
+  'long-term':        'Long-Term (5+ years)',
+  'at-risk':          'At-Risk / Considering Leaving',
+}
+
+export const CARE_COLORS = {
+  connect:   { bg: 'bg-teal-900/30',   border: 'border-teal-600/40',   text: 'text-teal-300',   dot: 'bg-teal-400'   },
+  assess:    { bg: 'bg-amber-900/30',  border: 'border-amber-600/40',  text: 'text-amber-300',  dot: 'bg-amber-400'  },
+  recommend: { bg: 'bg-blue-900/30',   border: 'border-blue-600/40',   text: 'text-blue-300',   dot: 'bg-blue-400'   },
+  empower:   { bg: 'bg-green-900/30',  border: 'border-green-600/40',  text: 'text-green-300',  dot: 'bg-green-400'  },
+}
+
+export function saveBriefToStorage(brief: object): void {
+  try {
+    const existing = JSON.parse(localStorage.getItem('meeting-prep-briefs') || '[]')
+    existing.unshift(brief)
+    const trimmed = existing.slice(0, 20) // keep last 20
+    localStorage.setItem('meeting-prep-briefs', JSON.stringify(trimmed))
+  } catch { /* silent fail */ }
+}
+
+export function getBriefsFromStorage(): object[] {
+  try {
+    return JSON.parse(localStorage.getItem('meeting-prep-briefs') || '[]')
+  } catch {
+    return []
+  }
+}

@@ -1,0 +1,179 @@
+// ============================================================
+// MEETING PREP OS — CORE TYPE DEFINITIONS
+// ============================================================
+
+export type MeetingType =
+  | 'prospect-discovery'
+  | 'client-review'
+  | 'retirement-review'
+  | 'estate-trust'
+  | 'business-owner'
+  | 'rollover-income'
+  | 'market-volatility'
+  | 'financial-planning';
+
+export type RelationshipStage =
+  | 'first-meeting'
+  | 'early-relationship'
+  | 'established'
+  | 'long-term'
+  | 'at-risk';
+
+export type ComplexityLevel = 'straightforward' | 'moderate' | 'complex' | 'highly-complex';
+
+export type EmotionalTone =
+  | 'calm-confident'
+  | 'anxious-uncertain'
+  | 'skeptical-guarded'
+  | 'grieving-transitioning'
+  | 'excited-optimistic'
+  | 'frustrated-impatient'
+  | 'overwhelmed';
+
+export type LifeEvent =
+  | 'none'
+  | 'retirement-approaching'
+  | 'recently-retired'
+  | 'job-transition'
+  | 'death-of-spouse'
+  | 'divorce'
+  | 'inheritance'
+  | 'business-sale'
+  | 'health-diagnosis'
+  | 'relocation'
+  | 'college-planning'
+  | 'new-grandchildren';
+
+export type PlanningTheme =
+  | 'income-planning'
+  | 'tax-efficiency'
+  | 'risk-management'
+  | 'estate-planning'
+  | 'social-security'
+  | 'rmd-strategy'
+  | 'roth-conversion'
+  | 'long-term-care'
+  | 'charitable-giving'
+  | 'business-succession'
+  | 'asset-allocation'
+  | 'debt-management'
+  | 'insurance-review'
+  | 'beneficiary-review';
+
+export type HouseholdPersona =
+  | 'pre-retiree-couple'
+  | 'recently-retired'
+  | 'single-professional'
+  | 'business-owner'
+  | 'widowed-survivor'
+  | 'divorced-rebuilding'
+  | 'inherited-wealth'
+  | 'young-accumulator'
+  | 'executive-corporate';
+
+// ── MEETING INPUT FORM ──────────────────────────────────────
+
+export interface MeetingInput {
+  // Step 1: Meeting Context
+  meetingType: MeetingType;
+  householdPersona: HouseholdPersona;
+  relationshipStage: RelationshipStage;
+  complexityLevel: ComplexityLevel;
+
+  // Step 2: Planning Context
+  planningThemes: PlanningTheme[];
+  lifeEvent: LifeEvent;
+  emotionalTone: EmotionalTone;
+  desiredOutcome: string;
+
+  // Step 3: Market & Notes
+  marketContext: string;
+  advisorNotes: string;
+  estimatedPortfolioRange: string;
+  ageRange: string;
+}
+
+// ── CARE FRAMEWORK OUTPUT ───────────────────────────────────
+
+export interface CARESection {
+  phase: 'connect' | 'assess' | 'recommend' | 'empower';
+  label: string;
+  purpose: string;
+  questions: string[];
+  signals: string[];       // what to listen for
+  advisorNotes: string;
+}
+
+// ── MEETING BRIEF OUTPUT ────────────────────────────────────
+
+export interface MeetingBrief {
+  id: string;
+  generatedAt: string;
+  input: MeetingInput;
+
+  // Output sections
+  meetingSummary: string;
+  agenda: AgendaItem[];
+  careFramework: CARESection[];
+  recommendationFraming: string[];
+  empowerLanguage: string[];
+  validationChecks: ValidationCheck[];
+  followUpActions: string[];
+  riskAssumptions: string[];
+  internalNotes: string;
+
+  // Optional
+  postMeetingRecap?: string;
+  marketContext?: MarketContextSummary;
+}
+
+export interface AgendaItem {
+  order: number;
+  phase: 'connect' | 'assess' | 'recommend' | 'empower';
+  title: string;
+  timeEstimate: string;
+  notes: string;
+}
+
+export interface ValidationCheck {
+  category: 'factual' | 'legal' | 'compliance' | 'pii' | 'appropriateness';
+  item: string;
+  required: boolean;
+}
+
+export interface MarketContextSummary {
+  fetchedAt: string;
+  treasuryYields: Record<string, number>;
+  marketSummary: string;
+  relevantThemes: string[];
+  source: string;
+}
+
+// ── TEMPLATE LIBRARY ────────────────────────────────────────
+
+export interface MeetingTemplate {
+  id: MeetingType;
+  label: string;
+  description: string;
+  icon: string;
+  typicalDuration: string;
+  keyThemes: PlanningTheme[];
+  defaultPersona: HouseholdPersona;
+  sampleOutcome: string;
+  careHighlights: {
+    connect: string;
+    assess: string;
+    recommend: string;
+    empower: string;
+  };
+}
+
+// ── UI STATE ─────────────────────────────────────────────────
+
+export interface BuilderState {
+  currentStep: 1 | 2 | 3 | 4;
+  input: Partial<MeetingInput>;
+  isGenerating: boolean;
+  brief: MeetingBrief | null;
+  error: string | null;
+}

@@ -1,0 +1,201 @@
+# Meeting Prep OS
+
+**Institutional-grade meeting preparation for wealth advisors.**
+
+Built around the CARE framework — Connect, Assess, Recommend, Empower.
+No PII. No client data stored. Fiduciary by design.
+
+---
+
+## What This Is
+
+Meeting Prep OS generates structured meeting briefs for wealth advisors
+preparing for client and prospect conversations. Every brief includes:
+
+- CARE conversation agenda
+- Phase-specific questions with signal coaching
+- Recommendation framing language
+- Empowerment language
+- Validation checklist
+- Follow-up action items
+- Post-meeting recap template
+
+## Tech Stack
+
+- **Vite** — build tool
+- **React 18** — UI framework
+- **TypeScript** — type safety
+- **Tailwind CSS** — styling
+- **Shadcn/ui** — component primitives
+- **React Router v6** — client-side routing
+- **Anthropic API** — brief generation (with mock fallback)
+
+---
+
+## Local Development
+
+### Prerequisites
+- Node.js 18+
+- npm 9+
+
+### Setup
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Start development server
+npm run dev
+
+# 3. Open browser
+# http://localhost:5173
+```
+
+The app runs fully without an API key — the mock generator
+kicks in automatically when the Anthropic API is unavailable.
+
+### Build for Production
+
+```bash
+npm run build
+# Output goes to /dist
+```
+
+---
+
+## Deploy to Netlify
+
+### Option A — Netlify Drop (fastest, no account needed)
+
+1. Run `npm run build`
+2. Go to [netlify.com/drop](https://app.netlify.com/drop)
+3. Drag the `/dist` folder onto the page
+4. Done — live URL in 30 seconds
+
+### Option B — GitHub + Netlify (recommended for ongoing updates)
+
+1. Push this repo to GitHub
+2. Go to [netlify.com](https://netlify.com) → New Site → Import from GitHub
+3. Build command: `npm run build`
+4. Publish directory: `dist`
+5. Deploy — Netlify auto-deploys on every push
+
+### Environment Variables (Optional)
+
+For live AI generation, add this in Netlify → Site Settings → Environment Variables:
+
+```
+VITE_ANTHROPIC_API_KEY=your_key_here
+```
+
+Without it, the mock generator provides realistic sample output.
+
+---
+
+## Project Structure
+
+```
+meeting-prep-os/
+├── index.html                          # Entry point
+├── netlify.toml                        # Deploy config + security headers
+├── package.json
+├── tailwind.config.js                  # Design system tokens
+├── vite.config.ts
+├── src/
+│   ├── main.tsx                        # React root
+│   ├── styles/
+│   │   └── index.css                   # Global styles + component classes
+│   └── app/
+│       ├── App.tsx                     # Router
+│       ├── lib/
+│       │   ├── types.ts                # All TypeScript interfaces
+│       │   ├── utils.ts                # Utilities + label maps
+│       │   └── generator.ts            # AI generation + mock fallback
+│       ├── components/
+│       │   └── layout/
+│       │       └── Layout.tsx          # Header, nav, footer
+│       └── pages/
+│           ├── LandingPage.tsx         # Home page
+│           ├── BuilderPage.tsx         # 4-step meeting prep builder
+│           └── OutputPage.tsx          # Generated brief + print/copy
+```
+
+---
+
+## Pages Built (Phase 1)
+
+| Page | Route | Status |
+|------|-------|--------|
+| Landing Page | `/` | ✅ Complete |
+| Meeting Prep Builder | `/prepare` | ✅ Complete |
+| Output / Brief | `/output` | ✅ Complete |
+| Template Library | `/templates` | 🔜 Phase 2 |
+| CARE Framework | `/care` | 🔜 Phase 2 |
+| Validation Standards | `/validation` | 🔜 Phase 2 |
+| About / Methodology | `/about` | 🔜 Phase 2 |
+
+---
+
+## Meeting Types Supported
+
+1. Prospect Discovery Meeting
+2. Existing Client Review
+3. Retirement Review
+4. Estate & Trust Conversation
+5. Business Owner / Succession Planning
+6. Rollover / Retirement Income Discussion
+7. Market Volatility Reassurance
+8. Financial Planning Conversation
+
+---
+
+## Design System — Slate & Obsidian
+
+| Token | Value | Use |
+|-------|-------|-----|
+| `bg-primary` | `#0B0F1A` | Page background |
+| `bg-secondary` | `#141926` | Panels, surfaces |
+| `bg-card` | `#1E2740` | Cards |
+| `accent` | `#2E6BE6` | Primary blue |
+| `text-primary` | `#FFFFFF` | Headings |
+| `text-secondary` | `#C8D8F0` | Body text |
+| `text-tertiary` | `#8899BB` | Labels, hints |
+
+Fonts: **Libre Baskerville** (headings) + **IBM Plex Sans** (body) + **IBM Plex Mono** (data)
+
+---
+
+## Compliance & Privacy
+
+- No PII is ever requested, stored, or transmitted
+- All inputs are generic and abstracted
+- Every output includes a Validation Layer checklist
+- Generated content is explicitly labeled as draft material
+- Advisor review is required before any client-facing use
+- This tool does not provide financial, tax, or legal advice
+
+---
+
+## Roadmap
+
+**Phase 2**
+- Template Library with pre-built scenarios
+- CARE Framework methodology page
+- Validation Standards reference page
+- About / Methodology page
+
+**Phase 3**
+- WAG Toolkit calculators integration (9 financial modules)
+- Live Treasury yield data feed
+- Market context auto-population
+
+**Phase 4**
+- Save/load brief history
+- PDF export
+- Team/multi-advisor support
+- Custom branding options
+
+---
+
+*For licensed wealth advisors. Not a client-facing tool.*
+*All outputs require professional judgment before use.*
